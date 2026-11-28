@@ -1,75 +1,90 @@
 # Backend ACIS
 
-La carpeta `DataBase` funciona como la raíz de backend. Contiene tres proyectos Spring Boot independientes, cada uno con su puerto y base MySQL.
+Backend Spring Boot organizado como un proyecto Maven multi-módulo. Cada servicio es un módulo independiente y comparte la versión de Spring Boot, Java 17 y el wrapper Maven del proyecto padre.
 
-## Levantar los servicios
+## Estructura
 
-Inicia MySQL desde XAMPP con usuario `root` y contraseña vacía. Cada servicio crea su base mediante `createDatabaseIfNotExist=true`.
-
-```powershell
-# ms-usuarios, puerto 8081
-cd C:\Users\PcCris\Desktop\DataBase
-.\mvnw.cmd spring-boot:run
-
-# ms-ordenes, puerto 8082
-cd C:\Users\PcCris\Desktop\DataBase\ms-ordenes
-..\mvnw.cmd spring-boot:run
-
-# ms-catalogos, puerto 8083
-cd C:\Users\PcCris\Desktop\DataBase\ms-catalogos
-..\mvnw.cmd spring-boot:run
+```text
+acis-backend/
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+├── .mvn/
+├── ms-usuarios/
+│   ├── pom.xml
+│   ├── requests.http
+│   └── src/
+├── ms-ordenes/
+│   ├── pom.xml
+│   ├── requests.http
+│   └── src/
+└── ms-catalogos/
+    ├── pom.xml
+    ├── requests.http
+    └── src/
 ```
 
-Cada proyecto permite configurar `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`; `ms-catalogos` también permite configurar `UPLOADS_DIR`.
+## Requisitos y configuración
 
-## Bases y tablas principales
+Inicia MySQL/XAMPP con el usuario `root` y contraseña vacía. En modo local cada servicio usa MySQL en `localhost:3306` y crea su base automáticamente mediante `createDatabaseIfNotExist=true`.
 
-| Servicio | Puerto | Base | Tablas |
-|---|---:|---|---|
-| ms-usuarios | 8081 | acis_usuarios | usuarios, codigos_recuperacion |
-| ms-ordenes | 8082 | acis_ordenes | ordenes_trabajo, eventos_orden |
-| ms-catalogos | 8083 | acis_catalogos | clientes, equipos, motivos_catalogo, fotos_evidencia |
+Las variables `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` pueden sobreescribir los valores locales. `ms-catalogos` también permite configurar `UPLOADS_DIR` para la carpeta de fotos; `uploads/` está ignorada por Git. Los archivos `application-local.properties` quedan disponibles para ajustes locales sin modificar la configuración común.
 
-## Identidad del actor
+Para producción activa `SPRING_PROFILES_ACTIVE=prod` y define `SERVER_PORT`, `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` y, para catálogos, `UPLOADS_DIR`. El perfil `prod` no contiene credenciales ni URLs locales.
 
-La identidad viaja en headers como simplificación local, sin JWT. `ms-usuarios` usa `X-Usuario-Id`; `ms-ordenes` y `ms-catalogos` usan `X-Usuario-Id` y `X-Usuario-Rol`. En una versión productiva estos datos deben provenir de claims de un token validado.
+## Arranque
 
-## Endpoints
+Desde la raíz, compila y ejecuta un servicio con:
 
-### ms-usuarios
+```powershell
+.\mvnw.cmd -pl ms-usuarios spring-boot:run
+.\mvnw.cmd -pl ms-ordenes spring-boot:run
+.\mvnw.cmd -pl ms-catalogos spring-boot:run
+```
 
-| Método | Ruta | Descripción |
-|---|---|---|
-| POST | `/api/usuarios/registro` | Autoregistro de cliente |
-| POST | `/api/usuarios/login` | Iniciar sesión |
-| GET | `/api/usuarios` | Listar con filtros |
-| GET | `/api/usuarios/{id}` | Obtener usuario |
-| POST | `/api/usuarios` | Crear usuario administrativo |
-| PUT/PATCH | `/api/usuarios/{id}` y subrutas | Editar, rol y estado |
-| POST | `/api/usuarios/recuperar` | Generar recuperación |
-| POST | `/api/usuarios/restablecer` | Restablecer contraseña |
+También puedes abrir **Ejecutar y Depurar** y elegir `ACIS - ms-usuarios`, `ACIS - ms-ordenes` o `ACIS - ms-catalogos` en `.vscode/launch.json`. Con las extensiones Java y Spring recomendadas, los tres módulos aparecen además en **Spring Boot Dashboard**, desde donde puedes iniciar y detener cada servicio.
 
-### ms-ordenes
+Para ejecutar todas las pruebas desde la raíz:
 
-| Método | Ruta | Descripción |
-|---|---|---|
-| POST | `/api/ordenes` | Crear OT |
-| GET | `/api/ordenes` | Listar con filtros y visibilidad por rol |
-| GET | `/api/ordenes/{id}` | Obtener OT |
-| PUT/DELETE | `/api/ordenes/{id}` | Editar o eliminar OT CREADA |
-| POST | `/api/ordenes/{id}/acciones` | Ejecutar transición de estado |
-| GET | `/api/ordenes/{id}/eventos` | Consultar bitácora |
-| GET | `/api/ordenes/{id}/acciones-disponibles` | Consultar acciones permitidas |
-| GET | `/api/ordenes/metricas` | Métricas operativas |
+```powershell
+.\mvnw.cmd test
+```
 
-### ms-catalogos
+## Puertos y bases
 
-| Método | Ruta | Descripción |
-|---|---|---|
-| POST/GET/PUT/DELETE | `/api/clientes` y `/api/clientes/{id}` | CRUD de clientes con borrado lógico |
-| POST/GET/PUT/DELETE | `/api/equipos` y `/api/equipos/{id}` | CRUD de equipos con borrado lógico |
-| POST/GET/PUT/DELETE | `/api/motivos` y `/api/motivos/{id}` | CRUD de motivos con borrado lógico |
-| POST | `/api/fotos` | Subir JPG/PNG de máximo 5 MB |
-| GET | `/api/fotos/orden/{ordenId}` | Listar fotos de una OT |
-| GET | `/api/fotos/{id}/archivo` | Descargar imagen |
-| DELETE | `/api/fotos/{id}` | Eliminar foto y archivo |
+| Servicio | Puerto | Base MySQL |
+|---|---:|---|
+| ms-usuarios | 8089 | acis_usuarios |
+| ms-ordenes | 8082 | acis_ordenes |
+| ms-catalogos | 8083 | acis_catalogos |
+
+## Identidad local
+
+La identidad se simplifica mediante headers, sin JWT. `ms-usuarios` recibe `X-Usuario-Id`; `ms-ordenes` y `ms-catalogos` reciben `X-Usuario-Id` y `X-Usuario-Rol`. En producción estos valores deberían provenir de claims de un token validado. Las solicitudes de ejemplo están en el archivo `requests.http` de cada módulo.
+
+## Endpoints principales
+
+### ms-usuarios — `http://localhost:8089`
+
+- `POST /api/usuarios/registro` y `POST /api/usuarios/login`
+- `GET/POST /api/usuarios` y `GET/PUT/PATCH /api/usuarios/{id}`
+- `POST /api/usuarios/recuperar` y `POST /api/usuarios/restablecer`
+- `POST /api/usuarios/{id}/cambiar-password`
+- `POST /api/usuarios/{id}/cambiar-password-obligatorio`
+- `POST /api/usuarios/{id}/aceptar-terminos`
+
+### ms-ordenes — `http://localhost:8082`
+
+- `GET/POST /api/ordenes`
+- `GET/PUT/DELETE /api/ordenes/{id}`
+- `POST /api/ordenes/{id}/acciones`
+- `GET /api/ordenes/{id}/eventos`
+- `GET /api/ordenes/{id}/acciones-disponibles`
+- `GET /api/ordenes/metricas`
+
+### ms-catalogos — `http://localhost:8083`
+
+- CRUD de `/api/clientes`, `/api/equipos` y `/api/motivos`
+- `POST /api/fotos`
+- `GET /api/fotos/orden/{ordenId}` y `GET /api/fotos/{id}/archivo`
+- `DELETE /api/fotos/{id}`

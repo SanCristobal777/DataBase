@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "ACIS - ms-usuarios",
+            "request": "launch",
+            "mainClass": "cl.acis.usuarios.UsuariosApplication",
+            "projectName": "ms-usuarios"
+        },
+        {
+            "type": "java",
+            "name": "ACIS - ms-ordenes",
+            "request": "launch",
+            "mainClass": "cl.acis.ordenes.OrdenesApplication",
+            "projectName": "ms-ordenes"
+        },
+        {
+            "type": "java",
+            "name": "ACIS - ms-catalogos",
+            "request": "launch",
+            "mainClass": "cl.acis.catalogos.CatalogosApplication",
+            "projectName": "ms-catalogos"
+        }
+    ]
+}

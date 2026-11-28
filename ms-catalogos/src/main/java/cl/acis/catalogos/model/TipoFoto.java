@@ -1,1 +1,6 @@
-package cl.acis.catalogos.model; public enum TipoFoto { ANTES,DESPUES }
+package cl.acis.catalogos.model;
+
+public enum TipoFoto {
+  ANTES,
+  DESPUES
+}

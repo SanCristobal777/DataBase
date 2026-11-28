@@ -1,1 +1,7 @@
-package cl.acis.ordenes.exception; public class RecursoNoEncontradoException extends RuntimeException{public RecursoNoEncontradoException(String m){super(m);}}
+package cl.acis.ordenes.exception;
+
+public class RecursoNoEncontradoException extends RuntimeException {
+  public RecursoNoEncontradoException(String m) {
+    super(m);
+  }
+}
