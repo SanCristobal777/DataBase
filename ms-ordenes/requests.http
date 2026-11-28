@@ -2,6 +2,9 @@
 @id = 1
 @actor = 1
 
+### Health
+GET http://localhost:8082/api/health
+
 ### Crear
 POST {{base}}
 X-Usuario-Id: {{actor}}

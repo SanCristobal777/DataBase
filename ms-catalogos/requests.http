@@ -1,6 +1,9 @@
 @base = http://localhost:8083/api
 @actor = 1
 
+### Health
+GET http://localhost:8083/api/health
+
 ### Clientes
 GET {{base}}/clientes
 X-Usuario-Id: {{actor}}

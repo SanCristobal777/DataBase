@@ -1,6 +1,9 @@
 @baseUrl = http://localhost:8089/api/usuarios
 @adminId = 1
 
+### Health
+GET http://localhost:8089/api/health
+
 ### Registro
 POST {{baseUrl}}/registro
 Content-Type: application/json

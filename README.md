@@ -64,6 +64,8 @@ La identidad se simplifica mediante headers, sin JWT. `ms-usuarios` recibe `X-Us
 
 ## Endpoints principales
 
+Health público de cada servicio (sin headers de identidad): `GET /api/health`. Responde `{"servicio":"<servicio>","estado":"ok"}`.
+
 ### ms-usuarios — `http://localhost:8089`
 
 - `POST /api/usuarios/registro` y `POST /api/usuarios/login`
