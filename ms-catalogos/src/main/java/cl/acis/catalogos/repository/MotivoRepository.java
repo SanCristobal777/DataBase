@@ -5,5 +5,5 @@ import java.util.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface MotivoRepository extends JpaRepository<MotivoCatalogo, Long> {
-  List<MotivoCatalogo> findByTipo(TipoMotivo tipo);
+    List<MotivoCatalogo> findByTipo(TipoMotivo tipo);
 }

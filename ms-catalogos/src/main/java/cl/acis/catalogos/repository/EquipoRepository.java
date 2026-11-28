@@ -5,5 +5,5 @@ import java.util.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EquipoRepository extends JpaRepository<Equipo, Long> {
-  List<Equipo> findByClienteId(Long id);
+    List<Equipo> findByClienteId(Long id);
 }

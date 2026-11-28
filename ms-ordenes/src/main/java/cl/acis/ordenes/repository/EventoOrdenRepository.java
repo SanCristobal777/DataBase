@@ -6,7 +6,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EventoOrdenRepository extends JpaRepository<EventoOrden, Long> {
-  List<EventoOrden> findByOrdenOrderByFechaAsc(OrdenTrabajo orden);
+    List<EventoOrden> findByOrdenOrderByFechaAsc(OrdenTrabajo orden);
 
-  void deleteByOrden(OrdenTrabajo orden);
+    void deleteByOrden(OrdenTrabajo orden);
 }

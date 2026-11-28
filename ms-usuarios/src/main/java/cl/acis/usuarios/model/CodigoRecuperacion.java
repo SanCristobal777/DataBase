@@ -6,58 +6,58 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "codigos_recuperacion")
 public class CodigoRecuperacion {
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  @JoinColumn(name = "usuario_id", nullable = false)
-  private Usuario usuario;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
-  @Column(nullable = false, length = 6)
-  private String codigo;
+    @Column(nullable = false, length = 6)
+    private String codigo;
 
-  @Column(nullable = false)
-  private LocalDateTime expiraEn;
+    @Column(nullable = false)
+    private LocalDateTime expiraEn;
 
-  @Column(nullable = false)
-  private boolean usado = false;
+    @Column(nullable = false)
+    private boolean usado = false;
 
-  public CodigoRecuperacion() {}
+    public CodigoRecuperacion() {}
 
-  public Long getId() {
-    return id;
-  }
+    public Long getId() {
+        return id;
+    }
 
-  public Usuario getUsuario() {
-    return usuario;
-  }
+    public Usuario getUsuario() {
+        return usuario;
+    }
 
-  public void setUsuario(Usuario v) {
-    usuario = v;
-  }
+    public void setUsuario(Usuario v) {
+        usuario = v;
+    }
 
-  public String getCodigo() {
-    return codigo;
-  }
+    public String getCodigo() {
+        return codigo;
+    }
 
-  public void setCodigo(String v) {
-    codigo = v;
-  }
+    public void setCodigo(String v) {
+        codigo = v;
+    }
 
-  public LocalDateTime getExpiraEn() {
-    return expiraEn;
-  }
+    public LocalDateTime getExpiraEn() {
+        return expiraEn;
+    }
 
-  public void setExpiraEn(LocalDateTime v) {
-    expiraEn = v;
-  }
+    public void setExpiraEn(LocalDateTime v) {
+        expiraEn = v;
+    }
 
-  public boolean isUsado() {
-    return usado;
-  }
+    public boolean isUsado() {
+        return usado;
+    }
 
-  public void setUsado(boolean v) {
-    usado = v;
-  }
+    public void setUsado(boolean v) {
+        usado = v;
+    }
 }

@@ -7,10 +7,10 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 public record OrdenRequest(
-    @NotNull Long clienteId,
-    Long equipoId,
-    @NotBlank String tipoServicio,
-    @NotNull Prioridad prioridad,
-    @NotNull @FutureOrPresent LocalDateTime fechaProgramada,
-    @NotBlank String descripcion,
-    String comentarioCliente) {}
+        @NotNull Long clienteId,
+        Long equipoId,
+        @NotBlank String tipoServicio,
+        @NotNull Prioridad prioridad,
+        @NotNull @FutureOrPresent LocalDateTime fechaProgramada,
+        @NotBlank String descripcion,
+        String comentarioCliente) {}
