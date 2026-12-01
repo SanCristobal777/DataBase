@@ -91,6 +91,12 @@ public class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 
+    @PostMapping("/{id}/restablecer-password")
+    public RestablecerPasswordAdministradorResponse restablecerPassword(
+            @PathVariable Long id, HttpServletRequest q) {
+        return service.restablecerPasswordAdministrador(id, actor.admin(q));
+    }
+
     @PostMapping("/{id}/cambiar-password-obligatorio")
     public ResponseEntity<Void> obligatorio(
             @PathVariable Long id,

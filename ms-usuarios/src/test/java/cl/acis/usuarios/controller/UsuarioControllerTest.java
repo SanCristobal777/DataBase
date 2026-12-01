@@ -7,6 +7,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import cl.acis.usuarios.config.ActorComponent;
 import cl.acis.usuarios.dto.*;
+import cl.acis.usuarios.exception.NoAutorizadoException;
+import cl.acis.usuarios.exception.ProhibidoException;
+import cl.acis.usuarios.exception.ReglaNegocioException;
+import cl.acis.usuarios.model.Usuario;
 import cl.acis.usuarios.service.UsuarioService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -79,5 +83,52 @@ class UsuarioControllerTest {
 
         mvc.perform(get("/api/usuarios/2").header("X-Usuario-Id", "1"))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void restablecerPasswordSinHeaderResponde401() throws Exception {
+        when(actor.admin(any()))
+                .thenThrow(new NoAutorizadoException("Falta el header X-Usuario-Id"));
+
+        mvc.perform(post("/api/usuarios/2/restablecer-password"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.status").value(401));
+    }
+
+    @Test
+    void restablecerPasswordSinRolAdministradorResponde403() throws Exception {
+        when(actor.admin(any()))
+                .thenThrow(new ProhibidoException("Se requiere rol ADMINISTRADOR"));
+
+        mvc.perform(post("/api/usuarios/2/restablecer-password").header("X-Usuario-Id", "1"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void restablecerPasswordResponde200ConPasswordTemporal() throws Exception {
+        Usuario admin = new Usuario();
+        admin.setId(1L);
+        when(actor.admin(any())).thenReturn(admin);
+        when(service.restablecerPasswordAdministrador(eq(2L), same(admin)))
+                .thenReturn(new RestablecerPasswordAdministradorResponse("Aa1bcdefg2"));
+
+        mvc.perform(post("/api/usuarios/2/restablecer-password").header("X-Usuario-Id", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.passwordTemporal").value("Aa1bcdefg2"));
+    }
+
+    @Test
+    void restablecerPasswordSobreSiMismoResponde400() throws Exception {
+        Usuario admin = new Usuario();
+        admin.setId(1L);
+        when(actor.admin(any())).thenReturn(admin);
+        when(service.restablecerPasswordAdministrador(eq(1L), same(admin)))
+                .thenThrow(new ReglaNegocioException(
+                        "No puedes restablecer tu propia contraseña; utiliza el cambio de contraseña normal"));
+
+        mvc.perform(post("/api/usuarios/1/restablecer-password").header("X-Usuario-Id", "1"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.mensaje").value(
+                        "No puedes restablecer tu propia contraseña; utiliza el cambio de contraseña normal"));
     }
 }

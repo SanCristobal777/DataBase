@@ -62,6 +62,12 @@ public class CatalogoController {
         return ResponseEntity.noContent().build();
     }
 
+    @PatchMapping("/clientes/{id}/activar")
+    ClienteResponse activarCliente(@PathVariable Long id, HttpServletRequest q) {
+        escritura(actor(q));
+        return s.activarCliente(id);
+    }
+
     @PostMapping("/equipos")
     EquipoResponse crearEquipo(@Valid @RequestBody EquipoRequest r, HttpServletRequest q) {
         escritura(actor(q));
@@ -93,6 +99,12 @@ public class CatalogoController {
         escritura(actor(q));
         s.borrarEquipo(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/equipos/{id}/activar")
+    EquipoResponse activarEquipo(@PathVariable Long id, HttpServletRequest q) {
+        escritura(actor(q));
+        return s.activarEquipo(id);
     }
 
     @PostMapping("/motivos")

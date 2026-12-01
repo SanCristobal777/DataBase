@@ -1,5 +1,6 @@
 HELP.md
 target/
+*.log
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
@@ -34,4 +35,5 @@ build/
 !.vscode/
 !.vscode/extensions.json
 !.vscode/launch.json
+.vscode/settings.json
 uploads/

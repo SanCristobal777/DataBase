@@ -36,6 +36,7 @@ public class OrdenService {
         public OrdenResponse crear(OrdenRequest request, Long actor) {
                 OrdenTrabajo orden = new OrdenTrabajo();
                 orden.setCodigo(siguiente());
+                orden.setCreadoPorId(actor);
                 orden.setClienteId(request.clienteId());
                 orden.setEquipoId(request.equipoId());
                 orden.setTipoServicio(request.tipoServicio());

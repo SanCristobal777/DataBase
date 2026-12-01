@@ -71,6 +71,7 @@ Health público de cada servicio (sin headers de identidad): `GET /api/health`. 
 - `POST /api/usuarios/registro` y `POST /api/usuarios/login`
 - `GET/POST /api/usuarios` y `GET/PUT/PATCH /api/usuarios/{id}`
 - `POST /api/usuarios/recuperar` y `POST /api/usuarios/restablecer`
+- `POST /api/usuarios/{id}/restablecer-password` (solo ADMINISTRADOR; devuelve la contraseña temporal una sola vez)
 - `POST /api/usuarios/{id}/cambiar-password`
 - `POST /api/usuarios/{id}/cambiar-password-obligatorio`
 - `POST /api/usuarios/{id}/aceptar-terminos`
@@ -87,6 +88,8 @@ Health público de cada servicio (sin headers de identidad): `GET /api/health`. 
 ### ms-catalogos — `http://localhost:8083`
 
 - CRUD de `/api/clientes`, `/api/equipos` y `/api/motivos`
+- `PATCH /api/clientes/{id}/activar`
+- `PATCH /api/equipos/{id}/activar`
 - `POST /api/fotos`
 - `GET /api/fotos/orden/{ordenId}` y `GET /api/fotos/{id}/archivo`
 - `DELETE /api/fotos/{id}`

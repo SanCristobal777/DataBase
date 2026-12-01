@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import cl.acis.ordenes.config.ActorHeaders;
 import cl.acis.ordenes.dto.*;
 import cl.acis.ordenes.service.OrdenService;
+import java.time.LocalDateTime;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -31,7 +32,9 @@ class OrdenControllerTest {
                                 .header("X-Usuario-Rol", "JEFATURA")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
-                                        "{\"clienteId\":5,\"tipoServicio\":\"Mantención\",\"prioridad\":\"ALTA\",\"fechaProgramada\":\"2026-12-01T10:00:00\",\"descripcion\":\"Revisar\"}"))
+                                        "{\"clienteId\":5,\"tipoServicio\":\"Mantención\",\"prioridad\":\"ALTA\",\"fechaProgramada\":\""
+                                                + LocalDateTime.now().plusDays(2)
+                                                + "\",\"descripcion\":\"Revisar\"}"))
                 .andExpect(status().isOk());
     }
 

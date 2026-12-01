@@ -87,6 +87,22 @@ public class UsuarioService {
         return new CrearUsuarioResponse(dto(usuarios.save(u)), p);
     }
 
+    public RestablecerPasswordAdministradorResponse restablecerPasswordAdministrador(
+            Long id, Usuario actor) {
+        if (actor.getId().equals(id))
+            throw new ReglaNegocioException(
+                    "No puedes restablecer tu propia contraseña; utiliza el cambio de contraseña normal");
+        Usuario u = get(id);
+        String passwordTemporal = generarTemporal();
+        politica.validar(passwordTemporal);
+        u.setPasswordHash(encoder.encode(passwordTemporal));
+        u.setDebeCambiarContrasena(true);
+        u.setIntentosFallidos(0);
+        u.setBloqueadoHasta(null);
+        usuarios.save(u);
+        return new RestablecerPasswordAdministradorResponse(passwordTemporal);
+    }
+
     public UsuarioResponse editar(Long id, EditarUsuarioRequest r) {
         Usuario u = get(id);
         if (!u.getCorreo().equalsIgnoreCase(r.correo())

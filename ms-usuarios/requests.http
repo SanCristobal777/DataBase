@@ -61,6 +61,10 @@ X-Usuario-Id: 5
 Content-Type: application/json
 {"passwordActual":"Acis2026","nuevaPassword":"Nueva2026"}
 
+### Restablecer password por administrador (la respuesta se muestra una sola vez)
+POST {{baseUrl}}/5/restablecer-password
+X-Usuario-Id: {{adminId}}
+
 ### Cambio obligatorio
 POST {{baseUrl}}/5/cambiar-password-obligatorio
 X-Usuario-Id: 5

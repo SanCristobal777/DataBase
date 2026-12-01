@@ -77,6 +77,18 @@ public class CatalogoService {
         getEquipo(id).setActivo(false);
     }
 
+    public ClienteResponse activarCliente(Long id) {
+        Cliente c = getCliente(id);
+        c.setActivo(true);
+        return cliente(c);
+    }
+
+    public EquipoResponse activarEquipo(Long id) {
+        Equipo e = getEquipo(id);
+        e.setActivo(true);
+        return equipo(e);
+    }
+
     public MotivoResponse crearMotivo(MotivoRequest r) {
         MotivoCatalogo m = new MotivoCatalogo();
         m.setTipo(r.tipo());
